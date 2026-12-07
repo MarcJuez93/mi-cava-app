@@ -1,4 +1,4 @@
-const CACHE='mi-cava-public-v6';
+const CACHE='mi-cava-public-v7';
 const ASSETS=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('mi-cava-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
